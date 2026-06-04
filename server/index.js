@@ -1,10 +1,11 @@
-//building our node js and express server
 
 const express = require("express");
-const cors = require("cors")
-const app = express();
-app.use(express.json())
-app.use(cors())
+const cors = require('cors');
+const app = express();         // ← define app first
+
+app.use(cors());               // ← then use it
+app.use(express.json());
+
 const db = require("./models");
 
 

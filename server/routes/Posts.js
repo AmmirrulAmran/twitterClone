@@ -1,9 +1,11 @@
 const express = require('express')
 const router = express.Router()
-const { Posts } = require('../models') //destructing the db
+const { Posts } = require('../models') //destructuring the db
 
-router.get('/',(req,res)=>{
-    res.send("Hello World")
+router.get('/',async(req,res)=>{
+    //gets all the rows in DB
+    const listOfPosts = await Post.findAll()
+     res.json(listOfPosts)
 })
 
 
@@ -16,3 +18,5 @@ router.post('/', async (req,res)=>{
 })
 
 module.exports = router
+
+

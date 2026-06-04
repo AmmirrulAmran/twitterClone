@@ -4,6 +4,16 @@ const express = require("express");
 const app = express();
 
 const db = require("./models");
+
+
+//Routers
+
+const postsRouter = require("./routes/Posts")
+//when ever a a requests ends in /posts, send it to be handle to postsRouter/Posts.js
+app.use("/posts",postsRouter)
+
+
+
 //create table if they dont already exist
 db.sequelize.sync().then(() => {
   app.listen(3001, () => {

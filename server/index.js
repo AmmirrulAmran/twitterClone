@@ -1,0 +1,12 @@
+//building our node js and express server
+
+const express = require("express");
+const app = express();
+
+const db = require("./models");
+//create table if they dont already exist
+db.sequelize.sync().then(() => {
+  app.listen(3001, () => {
+    console.log("Server running on port 300");
+  });
+});

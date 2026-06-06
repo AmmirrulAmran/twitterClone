@@ -1,81 +1,82 @@
 import React from 'react';
 import { Formik, Form, Field, ErrorMessage } from "formik";
-import { post } from '../../../server/routes/Posts';
-import * as Yup from 'yup'
+import * as Yup from 'yup';
 import axios from "axios";
+import { useNavigate } from "react-router-dom";
 
 function CreatePost() {
-    // initialValues must be declared for formik to work
-    const initialValues = {
-        title: "",
-        postText :"",
-        username:""
-    }
+  const navigate = useNavigate();
+  // Initial values for Formik
+  const initialValues = {
+    title: "",
+    postText: "",
+    username: ""
+  };
 
+  // Validation schema
+  const validationSchema = Yup.object({
+    title: Yup.string().required("Title is required"),
+    postText: Yup.string().required("Post text is required"),
+    username: Yup.string()
+      .min(3, "Username must be at least 3 characters")
+      .max(15, "Username cannot exceed 15 characters")
+      .required("Username is required")
+  });
 
-
-    const validationSchema = Yup.object({
-        title:Yup.string().required(),
-        postText:Yup.string().required(),
-        username:Yup.string().min(3).max(15).required()
-    })
-
-
-
-
-    // data is from the for,
-
-
-    const onSubmit = axios.post("http://localhost:3001/posts",data).then((response)=>{
-
+  // Submit handler
+  const onSubmit = (data) => {
+    axios
+      .post("http://localhost:3001/posts", data)
+      .then((response) => {
         console.log(response);
-    }
-    )
-    }
-    
-  return (
-    <div className='createPostPage'>
-      <Formik
-        initialValues={
-          initialValues
-        }
-        onSubmit={(data) => {
-          onSubmit(data);
-        }}
+        alert("Post created successfully!");
+        navigate("/")
+      })
+      .catch((error) => {
+        console.error(error);
+      });
 
+
+       
+  };
+
+  return (
+    <div className="createPostPage">
+      <Formik
+        initialValues={initialValues}
+        onSubmit={onSubmit}
         validationSchema={validationSchema}
       >
-        <Form className='formContainer'>
-          {/* id="inputCreatePost" for CSS targeting */}
-          {/* name should be the exact same as the DB column name */}
-          <label>Title: </label>
-          <ErrorMessage name = "title" component="span"/>
+        <Form className="formContainer">
+          <label>Title:</label>
+          <ErrorMessage name="title" component="span" />
           <Field
             id="inputCreatePost"
             name="title"
-            placeholder="(Ex. John ...)"
+            placeholder="(Ex. My First Post)"
           />
-           <label>Post: </label>
-           <ErrorMessage name = "Post" component="span"/>
+
+          <label>Post:</label>
+          <ErrorMessage name="postText" component="span" />
           <Field
             id="inputCreatePost"
             name="postText"
-            placeholder="(Ex. Post ...)"
+            placeholder="(Ex. This is my post...)"
           />
-           <label>Username: </label>
-           <ErrorMessage name = "Username" component="span"/>
+
+          <label>Username:</label>
+          <ErrorMessage name="username" component="span" />
           <Field
             id="inputCreatePost"
             name="username"
-            placeholder="(Ex. John231 ...)"
+            placeholder="(Ex. John231)"
           />
 
-
-          <button type = "submit">Create Post</button>
+          <button type="submit">Create Post</button>
         </Form>
       </Formik>
     </div>
   );
-
+}
 
 export default CreatePost;

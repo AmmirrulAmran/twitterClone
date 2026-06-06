@@ -16,5 +16,14 @@ module.exports = (sequelize, DataTypes) => {
     },
   });
 
+  // 1 to Many rel
+
+  Posts.associate = (models)=>{
+    Posts.hasMany(models.Comments,{
+      foreignKey: "PostId",
+      onDelete: "cascade", // a deleted post would delete all associated comments
+    })
+  }
+
   return Posts;
 };

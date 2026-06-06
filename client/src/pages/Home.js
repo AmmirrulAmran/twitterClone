@@ -20,7 +20,7 @@ function Home() {
       {listOfPosts.map((value, key) => {
         return (
           <div className="post" onClick={() => {
-            navigate(`/post/${value.id}`);
+            navigate(`/post/${value.id}`); //this is where we get the id value when we click on card
           }}>
             <div className="title"> {value.title}</div>
             <div className="body"> {value.postText}</div>

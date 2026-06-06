@@ -16,6 +16,10 @@ const postsRouter = require("./routes/Posts")
 app.use("/posts",postsRouter)
 
 
+const commentsRouter = require("./routes/Comments")
+app.use("/comments", commentsRouter)
+
+
 
 //create table if they dont already exist
 db.sequelize.sync().then(() => {

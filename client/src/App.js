@@ -1,28 +1,22 @@
 import "./App.css";
-import axios from "axios";
-import { useEffect, useState } from "react";
+import { BrowserRouter as Router, Routes, Route, Link } from "react-router-dom";
+import Home from "./pages/Home";
+import CreatePost from "./pages/CreatePost";
 
 function App() {
-  const [listOfPosts, setListOfPosts] = useState([]); // updates our empty variable listOfPosts each time we refresh via useEffect using the setListOfPostFunction
-
-  useEffect(() => {
-    axios.get("http://localhost:3001/posts").then((response) => {
-      console.log(response);
-      setListOfPosts(response.data);
-    });
-  }, []);
-
   return (
     <div className="App">
-      {listOfPosts.map((value, key) => {
-        return (
-          <div className="post">
-            <div className="title"> {value.title}</div>
-            <div className="body"> {value.postText}</div>
-            <div className="footer"> {value.username}</div>
-          </div>
-        );
-      })}
+      <Router>
+        <Link to="/createpost">Create A Post</Link>
+        <Link to="/">Home Page</Link>
+
+        <Routes>
+          {/* If URL is "/" → show Home component
+          If URL is "/createpost" → show CreatePost component */}
+          <Route path="/" element={<Home />} />
+          <Route path="/createpost" element={<CreatePost />} />
+        </Routes>
+      </Router>
     </div>
   );
 }

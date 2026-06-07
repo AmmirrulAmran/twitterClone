@@ -8,15 +8,14 @@ function App() {
   return (
     <div className="App">
       <Router>
-        <Link to="/createpost">Create A Post</Link>
-        <Link to="/">Home Page</Link>
+        <div className="navbar">
+          <Link to="/createpost">Create A Post</Link>
+          <Link to="/">Home Page</Link>
+        </div>
 
         <Routes>
-          {/* If URL is "/" → show Home component
-          If URL is "/createpost" → show CreatePost component */}
           <Route path="/" element={<Home />} />
           <Route path="/createpost" element={<CreatePost />} />
-          {/* We need to pass an id to go to this page */}
           <Route path="/post/:id" element={<Post />} />
         </Routes>
       </Router>

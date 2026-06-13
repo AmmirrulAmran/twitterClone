@@ -4,17 +4,17 @@ module.exports = (sequelize, DataTypes) => {
       type: DataTypes.STRING,
       allowNull: false,
     },
-    PostId: {
-      type: DataTypes.INTEGER,
+
+    username: {
+      type: DataTypes.STRING,
       allowNull: false,
     },
+
+
+
   });
 
-  Comments.associate = (models) => {
-    Comments.belongsTo(models.Posts, {
-      foreignKey: "PostId",
-    });
-  };
+
 
   return Comments;
 };

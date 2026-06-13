@@ -25,29 +25,27 @@ function Post() {
   //verify with middleware before making a comment
   const addComment = () => {
     axios
-      .post("http://localhost:3001/comments", {
-        CommentBody: newComment,
-        PostId: id,
-      },
-    {
-      headers: {
-        accessToken: sessionStorage.getItem("accessToken"),
-      },
-    })
+      .post(
+        "http://localhost:3001/comments",
+        {
+          CommentBody: newComment,
+          PostId: id,
+        },
+        {
+          headers: {
+            accessToken: sessionStorage.getItem("accessToken"),
+          },
+        },
+      )
       .then((response) => {
-        if(response.data.error){
-          alert(response.data.error)
+        if (response.data.error) {
+          alert(response.data.error);
+        } else {
+          console.log(response);
+          const commentToAdd = { CommentBody: newComment };
+          setComments([...comments, commentToAdd]);
+          setNewComment("");
         }
-
-        else{
-
-
-                  console.log(response)
-        const commentToAdd = { CommentBody: newComment };
-        setComments([...comments, commentToAdd]);
-        setNewComment("");
-        }
-
       });
   };
 
@@ -77,7 +75,8 @@ function Post() {
 
         <div className="listOfComments">
           {comments.map((comment, key) => {
-            return <div className="comment">{comment.CommentBody}</div>;
+            return <div className="comment">{comment.CommentBody}
+            <label>Username: {comment.username}</label></div>;
           })}
         </div>
       </div>

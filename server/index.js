@@ -19,6 +19,8 @@ app.use("/posts",postsRouter)
 const commentsRouter = require("./routes/Comments")
 app.use("/comments", commentsRouter)
 
+const usersRouter = require("./routes/Users")
+app.use("/auth", usersRouter)
 
 
 //create table if they dont already exist
